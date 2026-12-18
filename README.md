@@ -9,7 +9,7 @@ Typing in all caps is shouting. LolCaps tells you when you're doing it by accide
 - **Caps Lock on:** the ⇪ icon turns into a green, inverted badge you can't miss. Optionally, a thin green border can frame every display too (click-through, also shows over full-screen apps).
 - **Caps Lock off:** just a subtle system ⇪ icon.
 - **Geometric icon animation:** turning Caps Lock on opens a green line that fills up into the badge, finished with a glint of light; turning it off drains it back down and the plain ⇪ rises in. The icon keeps the same width, so nothing in the menu bar shifts. Can be switched off (*Animate Icon*), and respects the macOS *Reduce motion* setting.
-- **Volume slider** right in the menu (*Sound → Volume*), on top of the system volume.
+- **Volume slider** right in the menu (*Sound → Volume*), on top of the system volume; all the way left means silent.
 - **Pick where the sounds play:** speakers, headphones, a display or any other output device (*Sound → Play Through*), independent of the system default.
 - **No permissions needed.** No Accessibility, no Input Monitoring. LolCaps reads the same system state that drives the keyboard LED.
 - **Funny sounds** when Caps Lock turns on and off. Pick a pack in the menu:
