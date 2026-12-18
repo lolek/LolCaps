@@ -40,7 +40,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         set { defaults.set(newValue, forKey: "animateIcon") }
     }
 
-    /// Volume of LolCaps's sounds, 0…1 (on top of the system volume).
+    /// Volume slider position, 0…1 (on top of the system volume). 0 = silent.
     private var soundVolume: Float {
         get { defaults.object(forKey: "soundVolume") as? Float ?? 1 }
         set { defaults.set(newValue, forKey: "soundVolume") }
@@ -152,8 +152,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let device = connectedOutputDevice(in: AudioOutput.devices())
         soundOn?.playbackDeviceIdentifier = device
         soundOff?.playbackDeviceIdentifier = device
-        soundOn?.volume = soundVolume
-        soundOff?.volume = soundVolume
+        // Loudness is perceived logarithmically, so a linear volume barely changes
+        // over most of the slider; a cubic curve makes the slider feel even.
+        let gain = pow(max(0, min(1, soundVolume)), 3)
+        soundOn?.volume = gain
+        soundOff?.volume = gain
+        guard gain > 0 else { return } // minimum = no sound at all
         (on ? soundOn : soundOff)?.play()
     }
 
@@ -165,7 +169,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func previewSounds() {
         playSound(on: true)
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) { [weak self] in
-            self?.soundOff?.play()
+            guard let self, self.soundVolume > 0 else { return }
+            self.soundOff?.play()
         }
     }
 

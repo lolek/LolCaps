@@ -21,7 +21,7 @@ final class VolumeSliderView: NSView {
             icon.contentTintColor = .secondaryLabelColor
             icon.symbolConfiguration = .init(pointSize: 11, weight: .regular)
         }
-        slider.minValue = 0.05
+        slider.minValue = 0
         slider.maxValue = 1
         slider.doubleValue = Double(value)
         slider.isContinuous = true
